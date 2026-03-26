@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D63F1E552F734076004B5449 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = D63F1E542F734076004B5449 /* FirebaseCore */; };
+		D63F1E572F734076004B5449 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = D63F1E562F734076004B5449 /* FirebaseDatabase */; };
+		D6B267052F71CE0000760922 /* ResoSync Watch App Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = D6B266E52F71CDFF00760922 /* ResoSync Watch App Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		D64E48FD2F6F3F1000225A66 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,17 +27,84 @@
 			remoteGlobalIDString = D64E48EC2F6F3F0E00225A66;
 			remoteInfo = ResoSync;
 		};
+		D6B266F22F71CE0000760922 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D64E48E52F6F3F0E00225A66 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D6B266E42F71CDFF00760922;
+			remoteInfo = "ResoSync Watch App Watch App";
+		};
+		D6B266FC2F71CE0000760922 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D64E48E52F6F3F0E00225A66 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D6B266E42F71CDFF00760922;
+			remoteInfo = "ResoSync Watch App Watch App";
+		};
+		D6B267032F71CE0000760922 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D64E48E52F6F3F0E00225A66 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D6B266E42F71CDFF00760922;
+			remoteInfo = "ResoSync Watch App Watch App";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D6B267092F71CE0000760922 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				D6B267052F71CE0000760922 /* ResoSync Watch App Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		D64E48ED2F6F3F0E00225A66 /* ResoSync.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ResoSync.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D64E48FC2F6F3F1000225A66 /* ResoSyncTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ResoSyncTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D64E49062F6F3F1000225A66 /* ResoSyncUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ResoSyncUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D6B266E52F71CDFF00760922 /* ResoSync Watch App Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ResoSync Watch App Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D6B266F12F71CE0000760922 /* ResoSync Watch App Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ResoSync Watch App Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D6B266FB2F71CE0000760922 /* ResoSync Watch App Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ResoSync Watch App Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D6B266E02F71CCEC00760922 /* Exceptions for "ResoSync" folder in "ResoSync" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D64E48EC2F6F3F0E00225A66 /* ResoSync */;
+		};
+		D6B2671D2F71CE1D00760922 /* Exceptions for "ResoSyncUITests" folder in "ResoSync" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ResoSyncUITests.swift,
+				ResoSyncUITestsLaunchTests.swift,
+			);
+			target = D64E48EC2F6F3F0E00225A66 /* ResoSync */;
+		};
+		D6B2671E2F71CE1D00760922 /* Exceptions for "ResoSyncUITests" folder in "ResoSyncUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ResoSyncUITests.swift,
+				ResoSyncUITestsLaunchTests.swift,
+			);
+			target = D64E49052F6F3F1000225A66 /* ResoSyncUITests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D64E48EF2F6F3F0E00225A66 /* ResoSync */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D6B266E02F71CCEC00760922 /* Exceptions for "ResoSync" folder in "ResoSync" target */,
+			);
 			path = ResoSync;
 			sourceTree = "<group>";
 		};
@@ -40,8 +113,27 @@
 			path = ResoSyncTests;
 			sourceTree = "<group>";
 		};
-		D64E49092F6F3F1000225A66 /* ResoSyncUITests */ = {
+		D6B266E62F71CDFF00760922 /* ResoSync Watch App Watch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ResoSync Watch App Watch App";
+			sourceTree = "<group>";
+		};
+		D6B266F42F71CE0000760922 /* ResoSync Watch App Watch AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ResoSync Watch App Watch AppTests";
+			sourceTree = "<group>";
+		};
+		D6B266FE2F71CE0000760922 /* ResoSync Watch App Watch AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ResoSync Watch App Watch AppUITests";
+			sourceTree = "<group>";
+		};
+		D6B2671A2F71CE1D00760922 /* ResoSyncUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D6B2671D2F71CE1D00760922 /* Exceptions for "ResoSyncUITests" folder in "ResoSync" target */,
+				D6B2671E2F71CE1D00760922 /* Exceptions for "ResoSyncUITests" folder in "ResoSyncUITests" target */,
+			);
 			path = ResoSyncUITests;
 			sourceTree = "<group>";
 		};
@@ -69,6 +161,29 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D6B266E22F71CDFF00760922 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D63F1E572F734076004B5449 /* FirebaseDatabase in Frameworks */,
+				D63F1E552F734076004B5449 /* FirebaseCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B266EE2F71CE0000760922 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B266F82F71CE0000760922 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -76,9 +191,12 @@
 			isa = PBXGroup;
 			children = (
 				D64E48EF2F6F3F0E00225A66 /* ResoSync */,
-				D64E48FF2F6F3F1000225A66 /* ResoSyncTests */,
-				D64E49092F6F3F1000225A66 /* ResoSyncUITests */,
+				D6B266E62F71CDFF00760922 /* ResoSync Watch App Watch App */,
+				D6B266F42F71CE0000760922 /* ResoSync Watch App Watch AppTests */,
+				D6B266FE2F71CE0000760922 /* ResoSync Watch App Watch AppUITests */,
 				D64E48EE2F6F3F0E00225A66 /* Products */,
+				D6B2671A2F71CE1D00760922 /* ResoSyncUITests */,
+				D64E48FF2F6F3F1000225A66 /* ResoSyncTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -88,6 +206,9 @@
 				D64E48ED2F6F3F0E00225A66 /* ResoSync.app */,
 				D64E48FC2F6F3F1000225A66 /* ResoSyncTests.xctest */,
 				D64E49062F6F3F1000225A66 /* ResoSyncUITests.xctest */,
+				D6B266E52F71CDFF00760922 /* ResoSync Watch App Watch App.app */,
+				D6B266F12F71CE0000760922 /* ResoSync Watch App Watch AppTests.xctest */,
+				D6B266FB2F71CE0000760922 /* ResoSync Watch App Watch AppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,13 +223,16 @@
 				D64E48E92F6F3F0E00225A66 /* Sources */,
 				D64E48EA2F6F3F0E00225A66 /* Frameworks */,
 				D64E48EB2F6F3F0E00225A66 /* Resources */,
+				D6B267092F71CE0000760922 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D6B267042F71CE0000760922 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				D64E48EF2F6F3F0E00225A66 /* ResoSync */,
+				D6B2671A2F71CE1D00760922 /* ResoSyncUITests */,
 			);
 			name = ResoSync;
 			packageProductDependencies = (
@@ -153,14 +277,81 @@
 			dependencies = (
 				D64E49082F6F3F1000225A66 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				D64E49092F6F3F1000225A66 /* ResoSyncUITests */,
-			);
 			name = ResoSyncUITests;
 			packageProductDependencies = (
 			);
 			productName = ResoSyncUITests;
 			productReference = D64E49062F6F3F1000225A66 /* ResoSyncUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		D6B266E42F71CDFF00760922 /* ResoSync Watch App Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6B267062F71CE0000760922 /* Build configuration list for PBXNativeTarget "ResoSync Watch App Watch App" */;
+			buildPhases = (
+				D6B266E12F71CDFF00760922 /* Sources */,
+				D6B266E22F71CDFF00760922 /* Frameworks */,
+				D6B266E32F71CDFF00760922 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D6B266E62F71CDFF00760922 /* ResoSync Watch App Watch App */,
+			);
+			name = "ResoSync Watch App Watch App";
+			packageProductDependencies = (
+				D63F1E542F734076004B5449 /* FirebaseCore */,
+				D63F1E562F734076004B5449 /* FirebaseDatabase */,
+			);
+			productName = "ResoSync Watch App Watch App";
+			productReference = D6B266E52F71CDFF00760922 /* ResoSync Watch App Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D6B266F02F71CE0000760922 /* ResoSync Watch App Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6B2670A2F71CE0000760922 /* Build configuration list for PBXNativeTarget "ResoSync Watch App Watch AppTests" */;
+			buildPhases = (
+				D6B266ED2F71CE0000760922 /* Sources */,
+				D6B266EE2F71CE0000760922 /* Frameworks */,
+				D6B266EF2F71CE0000760922 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D6B266F32F71CE0000760922 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D6B266F42F71CE0000760922 /* ResoSync Watch App Watch AppTests */,
+			);
+			name = "ResoSync Watch App Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "ResoSync Watch App Watch AppTests";
+			productReference = D6B266F12F71CE0000760922 /* ResoSync Watch App Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D6B266FA2F71CE0000760922 /* ResoSync Watch App Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6B2670D2F71CE0000760922 /* Build configuration list for PBXNativeTarget "ResoSync Watch App Watch AppUITests" */;
+			buildPhases = (
+				D6B266F72F71CE0000760922 /* Sources */,
+				D6B266F82F71CE0000760922 /* Frameworks */,
+				D6B266F92F71CE0000760922 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D6B266FD2F71CE0000760922 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D6B266FE2F71CE0000760922 /* ResoSync Watch App Watch AppUITests */,
+			);
+			name = "ResoSync Watch App Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "ResoSync Watch App Watch AppUITests";
+			productReference = D6B266FB2F71CE0000760922 /* ResoSync Watch App Watch AppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -184,6 +375,17 @@
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = D64E48EC2F6F3F0E00225A66;
 					};
+					D6B266E42F71CDFF00760922 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					D6B266F02F71CE0000760922 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = D6B266E42F71CDFF00760922;
+					};
+					D6B266FA2F71CE0000760922 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = D6B266E42F71CDFF00760922;
+					};
 				};
 			};
 			buildConfigurationList = D64E48E82F6F3F0E00225A66 /* Build configuration list for PBXProject "ResoSync" */;
@@ -195,6 +397,9 @@
 			);
 			mainGroup = D64E48E42F6F3F0E00225A66;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D63F1E532F734076004B5449 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D64E48EE2F6F3F0E00225A66 /* Products */;
 			projectDirPath = "";
@@ -203,6 +408,9 @@
 				D64E48EC2F6F3F0E00225A66 /* ResoSync */,
 				D64E48FB2F6F3F1000225A66 /* ResoSyncTests */,
 				D64E49052F6F3F1000225A66 /* ResoSyncUITests */,
+				D6B266E42F71CDFF00760922 /* ResoSync Watch App Watch App */,
+				D6B266F02F71CE0000760922 /* ResoSync Watch App Watch AppTests */,
+				D6B266FA2F71CE0000760922 /* ResoSync Watch App Watch AppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +431,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		D64E49042F6F3F1000225A66 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B266E32F71CDFF00760922 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B266EF2F71CE0000760922 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B266F92F71CE0000760922 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +482,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D6B266E12F71CDFF00760922 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B266ED2F71CE0000760922 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B266F72F71CE0000760922 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +515,21 @@
 			isa = PBXTargetDependency;
 			target = D64E48EC2F6F3F0E00225A66 /* ResoSync */;
 			targetProxy = D64E49072F6F3F1000225A66 /* PBXContainerItemProxy */;
+		};
+		D6B266F32F71CE0000760922 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D6B266E42F71CDFF00760922 /* ResoSync Watch App Watch App */;
+			targetProxy = D6B266F22F71CE0000760922 /* PBXContainerItemProxy */;
+		};
+		D6B266FD2F71CE0000760922 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D6B266E42F71CDFF00760922 /* ResoSync Watch App Watch App */;
+			targetProxy = D6B266FC2F71CE0000760922 /* PBXContainerItemProxy */;
+		};
+		D6B267042F71CE0000760922 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D6B266E42F71CDFF00760922 /* ResoSync Watch App Watch App */;
+			targetProxy = D6B267032F71CE0000760922 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -390,6 +655,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ResoSync/ResoSync.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = N2AVC2967X;
@@ -398,6 +664,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ResoSync/Info.plist;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Need for heartbeat";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Need for hearbeat";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -418,13 +687,14 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.2;
 			};
 			name = Debug;
@@ -434,6 +704,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ResoSync/ResoSync.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = N2AVC2967X;
@@ -442,6 +713,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ResoSync/Info.plist;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Need for heartbeat";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Need for hearbeat";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -462,13 +736,14 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.2;
 			};
 			name = Release;
@@ -575,6 +850,171 @@
 			};
 			name = Release;
 		};
+		D6B267072F71CE0000760922 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "ResoSync Watch App Watch App/ResoSync Watch App Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N2AVC2967X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ResoSync Watch App";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Need for HeartBeat";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Need for HeartBeat";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.yutakodama.ResoSync;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yutakodama.ResoSync.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.6;
+			};
+			name = Debug;
+		};
+		D6B267082F71CE0000760922 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "ResoSync Watch App Watch App/ResoSync Watch App Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N2AVC2967X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ResoSync Watch App";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Need for HeartBeat";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Need for HeartBeat";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.yutakodama.ResoSync;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yutakodama.ResoSync.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.6;
+			};
+			name = Release;
+		};
+		D6B2670B2F71CE0000760922 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N2AVC2967X;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yutakodama.ResoSync-Watch-App-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ResoSync Watch App Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ResoSync Watch App Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		D6B2670C2F71CE0000760922 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N2AVC2967X;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yutakodama.ResoSync-Watch-App-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ResoSync Watch App Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ResoSync Watch App Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
+		D6B2670E2F71CE0000760922 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N2AVC2967X;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yutakodama.ResoSync-Watch-App-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "ResoSync Watch App Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		D6B2670F2F71CE0000760922 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N2AVC2967X;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.yutakodama.ResoSync-Watch-App-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "ResoSync Watch App Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -614,7 +1054,58 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		D6B267062F71CE0000760922 /* Build configuration list for PBXNativeTarget "ResoSync Watch App Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6B267072F71CE0000760922 /* Debug */,
+				D6B267082F71CE0000760922 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D6B2670A2F71CE0000760922 /* Build configuration list for PBXNativeTarget "ResoSync Watch App Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6B2670B2F71CE0000760922 /* Debug */,
+				D6B2670C2F71CE0000760922 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D6B2670D2F71CE0000760922 /* Build configuration list for PBXNativeTarget "ResoSync Watch App Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6B2670E2F71CE0000760922 /* Debug */,
+				D6B2670F2F71CE0000760922 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D63F1E532F734076004B5449 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D63F1E542F734076004B5449 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D63F1E532F734076004B5449 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		D63F1E562F734076004B5449 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D63F1E532F734076004B5449 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D64E48E52F6F3F0E00225A66 /* Project object */;
 }
