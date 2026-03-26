@@ -8,24 +8,24 @@
 import SwiftUI
 
 struct ContentView: View {
-    
+
     @StateObject var workoutManager = WorkoutManager()
     @State private var userSelected = false
-    
+
     var body: some View {
         if !userSelected {
             // User Selection Screen
             VStack(spacing: 16) {
                 Text("あなたは？")
                     .font(.headline)
-                
+
                 Button("User 1") {
                     workoutManager.userID = "user1"
                     userSelected = true
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.blue)
-                
+
                 Button("User 2") {
                     workoutManager.userID = "user2"
                     userSelected = true
@@ -34,12 +34,11 @@ struct ContentView: View {
                 .tint(.green)
             }
         } else {
-            // Main Screen wrapped in ScrollView to prevent UI cutoff
             ScrollView {
                 VStack(spacing: 12) {
                     Text("ResoSync")
                         .font(.headline)
-                    
+
                     VStack {
                         Text("You")
                             .font(.caption)
@@ -48,7 +47,7 @@ struct ContentView: View {
                             .font(.system(size: 32, weight: .bold))
                             .foregroundColor(.red)
                     }
-                    
+
                     VStack {
                         Text("Partner")
                             .font(.caption)
@@ -57,7 +56,7 @@ struct ContentView: View {
                             .font(.system(size: 32, weight: .bold))
                             .foregroundColor(.blue)
                     }
-                    
+
                     VStack {
                         Text("Sync")
                             .font(.caption)
@@ -66,7 +65,7 @@ struct ContentView: View {
                             .font(.system(size: 24, weight: .bold))
                             .foregroundColor(.green)
                     }
-                    
+
                     VStack {
                         Text("Target")
                             .font(.caption)
@@ -75,19 +74,22 @@ struct ContentView: View {
                             .font(.system(size: 24, weight: .bold))
                             .foregroundColor(.orange)
                     }
-                    
+
                     VStack(spacing: 10) {
+                        // BUG 5 FIX: disable Start when already running, Stop when not running
                         Button("Start") {
                             workoutManager.startWorkout()
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(.green)
-                        
+                        .disabled(workoutManager.isRunning)
+
                         Button("Stop") {
                             workoutManager.stopWorkout()
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(.red)
+                        .disabled(!workoutManager.isRunning)
                     }
                     .padding(.top, 8)
                 }
@@ -99,7 +101,6 @@ struct ContentView: View {
         }
     }
 }
-
 
 #Preview {
     ContentView()

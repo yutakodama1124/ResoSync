@@ -5,29 +5,33 @@ import FirebaseDatabase
 import WatchKit
 
 class WorkoutManager: NSObject, ObservableObject {
-    
+
     let healthStore = HKHealthStore()
     var session: HKWorkoutSession?
     var builder: HKLiveWorkoutBuilder?
-    
+
     @Published var myHeartRate: Double = 0
     @Published var partnerHeartRate: Double = 0
     @Published var syncScore: Double = 0
-    @Published var targetBPM: Double = 0 // Keeping this just for UI display if you want it
-    
+    @Published var targetBPM: Double = 0
+
+    @Published var isRunning: Bool = false
+
     var userID = "user1"
-    
+
     private var dbRef: DatabaseReference = Database.database(url: "https://resosync-default-rtdb.firebaseio.com/").reference()
-    
+
     private var partnerHRHandle: UInt?
     private var lastFirebaseUpdateTime = Date()
-    
-    // Kuramoto Engine Variables
+
+    private var activePartnerID: String = ""
+
+    // Kuramoto Engine 用
     private var myPhase: Double = 0
     private var partnerPhase: Double = 0
     private var kuramotoTimer: Timer?
-    private let couplingStrength: Double = 0.3 // Tweak this between 0.1 and 0.6 to change how fast they sync
-    
+    private let couplingStrength: Double = 0.3
+
     func requestAuthorization() {
         let typesToShare: Set = [HKQuantityType.workoutType()]
         let typesToRead: Set = [
@@ -39,10 +43,12 @@ class WorkoutManager: NSObject, ObservableObject {
     }
 
     func startWorkout() {
+        guard !isRunning else { return }
+
         let configuration = HKWorkoutConfiguration()
         configuration.activityType = .other
         configuration.locationType = .indoor
-        
+
         do {
             session = try HKWorkoutSession(healthStore: healthStore, configuration: configuration)
             builder = session?.associatedWorkoutBuilder()
@@ -50,47 +56,51 @@ class WorkoutManager: NSObject, ObservableObject {
             print("Failed to create session: \(error)")
             return
         }
-        
+
         session?.delegate = self
         builder?.delegate = self
         builder?.dataSource = HKLiveWorkoutDataSource(healthStore: healthStore, workoutConfiguration: configuration)
-        
+
         let startDate = Date()
         session?.startActivity(with: startDate)
         builder?.beginCollection(withStart: startDate) { success, error in
             print("Workout started: \(success)")
         }
-        
+
+        isRunning = true
         listenToPartnerHeartRate()
         startKuramotoLoop()
     }
-    
+
     func stopWorkout() {
+        guard isRunning else { return }
+
         session?.end()
         builder?.endCollection(withEnd: Date()) { _, _ in }
-        
+
         kuramotoTimer?.invalidate()
         kuramotoTimer = nil
 
         if let handle = partnerHRHandle {
-            let partnerID = userID == "user1" ? "user2" : "user1"
-            dbRef.child("heartRates").child(partnerID).removeObserver(withHandle: handle)
+            dbRef.child("heartRates").child(activePartnerID).removeObserver(withHandle: handle)
             partnerHRHandle = nil
         }
+
+        isRunning = false
     }
 
     func sendHeartRate(_ bpm: Double) {
         let now = Date()
-        // Throttle to save battery and network bandwidth
         if now.timeIntervalSince(lastFirebaseUpdateTime) >= 2.0 {
             dbRef.child("heartRates").child(userID).setValue(bpm)
             lastFirebaseUpdateTime = now
         }
     }
-    
+
     func listenToPartnerHeartRate() {
-        let partnerID = userID == "user1" ? "user2" : "user1"
-        partnerHRHandle = dbRef.child("heartRates").child(partnerID).observe(.value) { snapshot in
+        activePartnerID = userID == "user1" ? "user2" : "user1"
+        partnerHRHandle = dbRef.child("heartRates").child(activePartnerID).observe(.value) { [weak self] snapshot in
+            guard let self = self else { return }
             if let bpm = snapshot.value as? Double {
                 DispatchQueue.main.async {
                     self.partnerHeartRate = bpm
@@ -100,36 +110,37 @@ class WorkoutManager: NSObject, ObservableObject {
     }
 
     func startKuramotoLoop() {
-        let dt = 0.05 // 50ms loop for smooth simulation and accurate haptics
-        
-        kuramotoTimer = Timer.scheduledTimer(withTimeInterval: dt, repeats: true) { _ in
+        let twoPi = 2 * Double.pi
+        let dt = 0.05
+
+        kuramotoTimer = Timer.scheduledTimer(withTimeInterval: dt, repeats: true) { [weak self] _ in
+            guard let self = self else { return }
             guard self.myHeartRate > 0 && self.partnerHeartRate > 0 else { return }
-            
-            let myOmega = (self.myHeartRate / 60.0) * 2 * Double.pi
-            let partnerOmega = (self.partnerHeartRate / 60.0) * 2 * Double.pi
-            
-            // Remember the phase before we step forward in time
+
+            let myOmega      = (self.myHeartRate      / 60.0) * twoPi
+            let partnerOmega = (self.partnerHeartRate / 60.0) * twoPi
+
             let previousPhase = self.myPhase
-            
-            // Kuramoto Physics Step
-            self.myPhase += myOmega * dt + self.couplingStrength * sin(self.partnerPhase - self.myPhase) * dt
-            self.partnerPhase += partnerOmega * dt + self.couplingStrength * sin(self.myPhase - self.partnerPhase) * dt
-            
-            // Calculate Sync Score for UI
+
+            // Kuramoto physics step
+            self.myPhase      += myOmega      * dt + self.couplingStrength * sin(self.partnerPhase - self.myPhase)      * dt
+            self.partnerPhase += partnerOmega * dt + self.couplingStrength * sin(self.myPhase      - self.partnerPhase) * dt
+
+            self.myPhase      = self.myPhase.truncatingRemainder(dividingBy: twoPi)
+            self.partnerPhase = self.partnerPhase.truncatingRemainder(dividingBy: twoPi)
+
             let phaseDiff = abs(self.myPhase - self.partnerPhase)
-            let normalizedDiff = phaseDiff.truncatingRemainder(dividingBy: 2 * Double.pi)
-            
-            // Update UI variables on the main thread
+
+            let didCross = floor(previousPhase / twoPi) < floor((previousPhase + myOmega * dt + self.couplingStrength * sin(self.partnerPhase - self.myPhase) * dt) / twoPi + 1)
+            let hapticFired = previousPhase > (twoPi - myOmega * dt * 2) && self.myPhase < myOmega * dt * 2
+
             DispatchQueue.main.async {
-                self.syncScore = max(0, 100 - (normalizedDiff / Double.pi) * 100)
-                // Optional: calculate the effective BPM to show on screen
+                self.syncScore = max(0, 100 - (phaseDiff / Double.pi) * 100)
+
                 let targetOmega = myOmega + self.couplingStrength * sin(self.partnerPhase - self.myPhase)
-                self.targetBPM = max(40, min(180, (targetOmega / (2 * Double.pi)) * 60.0))
-            }
-            
-            // THE HAPTIC TRIGGER: Did we just complete a full 2π circle?
-            if floor(self.myPhase / (2 * Double.pi)) > floor(previousPhase / (2 * Double.pi)) {
-                DispatchQueue.main.async {
+                self.targetBPM = max(40, min(180, (targetOmega / twoPi) * 60.0))
+
+                if hapticFired {
                     WKInterfaceDevice.current().play(.click)
                 }
             }
@@ -147,9 +158,10 @@ extension WorkoutManager: HKLiveWorkoutBuilderDelegate {
         for type in collectedTypes {
             guard let quantityType = type as? HKQuantityType else { return }
             let statistics = workoutBuilder.statistics(for: quantityType)
-            
+
             if quantityType == HKQuantityType.quantityType(forIdentifier: .heartRate) {
-                let bpm = statistics?.mostRecentQuantity()?.doubleValue(for: .init(from: "count/min")) ?? 0
+                let bpmUnit = HKUnit.count().unitDivided(by: .minute())
+                let bpm = statistics?.mostRecentQuantity()?.doubleValue(for: bpmUnit) ?? 0
                 DispatchQueue.main.async {
                     self.myHeartRate = bpm
                     self.sendHeartRate(bpm)
